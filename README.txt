@@ -1,200 +1,137 @@
-<h1 align="center">🎓 AlgebraCoach</h1>
+# AlgebraCoach – Ontology-Guided Algebra Tutor
 
-<p align="center">
-  <b>An ontology-guided tutoring system for practising linear equations</b>
-</p>
+## Project Overview
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.8%2B-blue" alt="Python 3.8+">
-  <img src="https://img.shields.io/badge/rdflib-7.x-green" alt="rdflib 7.x">
-  <img src="https://img.shields.io/badge/tests-10%20passing-brightgreen" alt="Tests passing">
-  <img src="https://img.shields.io/badge/ontology-OWL-orange" alt="OWL ontology">
-</p>
+AlgebraCoach is a Python-based interactive algebra tutoring application that helps students learn and practise solving linear equations.
 
----
+The application uses an OWL ontology to represent mathematical questions, learning skills, and prerequisite relationships. It provides interactive exercises, hints, answer validation, progress tracking, and skill progression.
 
-## 📖 Table of Contents
+## Features
 
-1. [Overview](#1-overview)
-2. [Features](#2-features)
-3. [How It Works](#3-how-it-works)
-4. [Project Structure](#4-project-structure)
-5. [Getting Started](#5-getting-started)
-6. [Usage Guide](#6-usage-guide)
-7. [Running the Tests](#7-running-the-tests)
-8. [Extending the Project](#8-extending-the-project)
-9. [Limitations](#9-limitations)
-10. [License](#10-license)
+- **Ontology-Based Learning:** Uses an OWL ontology to represent algebra questions and learning skills.
+- **Interactive Practice:** Students solve linear equations through a web-based interface.
+- **Three Learning Levels:**
+  - Addition equations
+  - Multiplication equations
+  - Two-step equations
+- **Hint System:** Provides hints to guide students through problems.
+- **Answer Validation:** Checks answers using Python's Fraction module.
+- **Progress Tracking:** Tracks correct answers, attempts, and mastered skills.
+- **Skill Unlocking:** Requires two consecutive correct answers without hints or errors to master a skill and unlock the next level.
+- **Reset Functionality:** Allows students to restart their learning session.
 
----
+## Technologies Used
 
-## 1. Overview
+- Python
+- RDFLib
+- OWL Ontology
+- HTML
+- CSS
+- HTTP Server
+- Unittest
 
-**AlgebraCoach** is a small adaptive tutor that teaches students how to solve linear equations step by step.
+## Project Structure
 
-Instead of hard-coding the lesson order, the curriculum is described in an **OWL ontology** (`algebra.owl`) that is loaded and queried with [rdflib](https://rdflib.readthedocs.io/). The tutor reads the skills, prerequisites and questions from this knowledge graph and decides what the student should practise next.
-
-The app runs in the browser and needs only Python's standard library for the web server.
-
----
-
-## 2. Features
-
-| Feature | Description |
-|---|---|
-| 🧠 **Ontology-driven curriculum** | Skills, prerequisites and questions are stored in `algebra.owl`. |
-| 🔒 **Prerequisite checking** | A skill unlocks only after all of its required skills are mastered. |
-| ✅ **Mastery tracking** | Two correct answers in a row, with no hints or mistakes, master a skill. |
-| 💡 **Hints & explanations** | Students can ask for a hint and get a worked explanation after a correct answer. |
-| 🔢 **Flexible input** | Accepts integers (`4`), fractions (`3/2`) and decimals (`1.5`). |
-| 📊 **Progress panel** | Each skill shows as *Locked*, *In progress* or *Mastered*. |
-| 🔄 **Reset** | Restart the session at any time. |
-
----
-
-## 3. How It Works
-
-### 3.1 The Ontology
-
-Namespace: `https://example.org/algebracoach#`
-
-| Element | Type | Purpose |
-|---|---|---|
-| `Skill` | Class | A topic the student can master |
-| `Question` | Class | A practice equation |
-| `assesses` | Object property | Question → the Skill it tests |
-| `requires` | Object property | Skill → its prerequisite Skill |
-| `coefficient`, `constant`, `rhs` | Datatype properties | Define the equation `coefficient·x + constant = rhs` |
-| `prompt`, `hint`, `explanation` | Datatype properties | Text shown to the student |
-
-### 3.2 Skills and Curriculum
-
-The three skills form a prerequisite chain:
-
-```
-Additive equations  →  Multiplicative equations  →  Two-step equations
-    x + b = c                 ax = c                    ax + b = c
+```text
+AlgebraCoach/
+│
+├── tutor.py
+├── test_tutor.py
+├── test_results.txt
+├── requirements.txt
+├── algebra.owl
+└── README.md
 ```
 
-The ontology contains **9 questions**, 3 per skill.
+## Installation
 
-### 3.3 Tutoring Logic
-
-1. Load `algebra.owl` into an RDF graph.
-2. Select the first skill that is not mastered and whose prerequisites are all mastered.
-3. Pick an unused question for that skill (cycling if all have been used).
-4. Check the answer by substituting it back into `a·x + b = c` using exact `Fraction` arithmetic, so there are no floating-point errors.
-5. When all three skills are mastered, the session is complete.
-
----
-
-## 4. Project Structure
-
-```
-algebracoach/
-├── tutor.py           # Ontology builder, tutoring engine and web server
-├── test_tutor.py      # Unit tests
-├── algebra.owl        # Generated OWL / RDF-XML ontology
-├── requirements.txt   # Python dependencies
-└── test_results.txt   # Output of a passing test run
-```
-
----
-
-## 5. Getting Started
-
-### 5.1 Prerequisites
-
-- Python **3.8** or newer
-- `rdflib` **7.x** (installed from `requirements.txt`)
-
-### 5.2 Installation
+### 1. Clone the Repository
 
 ```bash
-# 1. Clone the repository
-git clone <your-repository-url>
-cd <repository-folder>
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-# 2. (Optional) create a virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+### 2. Navigate to the Project Directory
 
-# 3. Install dependencies
+```bash
+cd AlgebraCoach
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 5.3 Run the App
+## Running the Application
+
+Start the application using:
 
 ```bash
 python tutor.py
 ```
 
-Then open **http://127.0.0.1:8765** in your browser.
+Open your browser and visit:
 
-> **Note:** If `algebra.owl` does not exist, it is generated automatically on first run.
-
----
-
-## 6. Usage Guide
-
-1. Read the equation shown on screen.
-2. Type your value for `x` (for example `4`, `-2` or `3/2`).
-3. Click **Check answer**, or **Get a hint** if you are stuck.
-4. Answer two questions in a row correctly, without hints or mistakes, to master the skill and unlock the next one.
-5. Click **Reset session** to start over.
-
----
-
-## 7. Running the Tests
-
-```bash
-python test_tutor.py
+```text
+http://127.0.0.1:8765
 ```
 
-or
+The AlgebraCoach interface will appear in your browser.
+
+## Running Tests
+
+Run the following command to execute the unit tests:
 
 ```bash
-python -m unittest -v test_tutor
+python -m unittest -v test_tutor.py
 ```
 
-The 10 tests cover:
+### Test Results
 
-- Ontology loading
-- Correct and wrong answers
+All 10 unit tests passed successfully.
+
+The tests cover:
+
+- Ontology validation
+- Correct answer handling
+- Incorrect answer handling
 - Invalid input handling
-- Hints and streak recovery
-- Skill unlocking and course completion
-- Negative coefficients
-- Session reset
+- Hint functionality
+- Recovery after incorrect answers
+- Skill unlocking
+- Completion of all learning levels
+- Negative number equations
+- Session reset functionality
 
----
+**Test Status: 10/10 PASSED**
 
-## 8. Extending the Project
+## Learning Progression
 
-**Add questions**
+The application follows three learning stages:
 
-Append a tuple to `ITEMS` in `tutor.py`:
+| Level | Topic |
+|---|---|
+| 1 | Addition Equations |
+| 2 | Multiplication Equations |
+| 3 | Two-Step Equations |
 
-```python
-(skill, coefficient, constant, rhs)
-# e.g. ('Addition', 1, 5, 12)  ->  x + 5 = 12
-```
+Students must demonstrate consistent understanding before progressing to the next skill.
 
-Then delete `algebra.owl` and run `python tutor.py` to regenerate it.
+## How It Works
 
-**Add skills**
+1. The application loads the algebra OWL ontology.
+2. It selects an appropriate question based on the student's current skill.
+3. The student enters an answer.
+4. The system validates the answer mathematically.
+5. Feedback and explanations are provided.
+6. Student progress is updated.
+7. Mastered skills unlock the next learning level.
 
-Add the skill name to `SKILLS` and a label in `build()`. Each skill automatically requires the one before it in the list.
+## Author
 
----
+Developed as an ontology-based intelligent tutoring system project.
 
-## 9. Limitations
+## License
 
-- Session state is held in memory and shared by everyone connected, so the app is designed for a **single local user**.
-- The server binds to `127.0.0.1` and uses Python's built-in `http.server`, which is **not intended for production use**.
-
----
-
-## 10. License
-
-Add your preferred license here (for example, MIT).
+This project is intended for educational and academic purposes.

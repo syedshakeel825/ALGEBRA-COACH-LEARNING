@@ -1,0 +1,15 @@
+test_complete (__main__.Tests.test_complete) ... ok
+test_correct (__main__.Tests.test_correct) ... ok
+test_hint (__main__.Tests.test_hint) ... ok
+test_invalid (__main__.Tests.test_invalid) ... ok
+test_negative (__main__.Tests.test_negative) ... ok
+test_ontology (__main__.Tests.test_ontology) ... ok
+test_recovery (__main__.Tests.test_recovery) ... ok
+test_reset (__main__.Tests.test_reset) ... ok
+test_unlock (__main__.Tests.test_unlock) ... ok
+test_wrong (__main__.Tests.test_wrong) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.099s
+
+OK

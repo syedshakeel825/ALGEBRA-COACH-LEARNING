@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ac="https://example.org/algebracoach#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Multiplication">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Skill"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Multiplicative equations</rdfs:label>
+    <ac:requires rdf:resource="https://example.org/algebracoach#Addition"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q06">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Multiplication"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</ac:rhs>
+    <ac:prompt>5x = 15</ac:prompt>
+    <ac:hint>Divide both sides by the coefficient.</ac:hint>
+    <ac:explanation>(15 - (0)) / (5) = 3. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q04">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Multiplication"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</ac:rhs>
+    <ac:prompt>3x = 12</ac:prompt>
+    <ac:hint>Divide both sides by the coefficient.</ac:hint>
+    <ac:explanation>(12 - (0)) / (3) = 4. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#assesses">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="https://example.org/algebracoach#Skill"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#prompt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q01">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Addition"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</ac:rhs>
+    <ac:prompt>x + 3 = 8</ac:prompt>
+    <ac:hint>Subtract (3) from both sides first.</ac:hint>
+    <ac:explanation>(8 - (3)) / (1) = 5. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q05">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Multiplication"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</ac:rhs>
+    <ac:prompt>-2x = 10</ac:prompt>
+    <ac:hint>Divide both sides by the coefficient.</ac:hint>
+    <ac:explanation>(10 - (0)) / (-2) = -5. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q02">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Addition"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-4</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</ac:rhs>
+    <ac:prompt>x - 4 = 2</ac:prompt>
+    <ac:hint>Subtract (-4) from both sides first.</ac:hint>
+    <ac:explanation>(2 - (-4)) / (1) = 6. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#hint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#requires">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Skill"/>
+    <rdfs:range rdf:resource="https://example.org/algebracoach#Skill"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#TwoStep">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Skill"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Two-step equations</rdfs:label>
+    <ac:requires rdf:resource="https://example.org/algebracoach#Multiplication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q09">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#TwoStep"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</ac:rhs>
+    <ac:prompt>-2x + 5 = 11</ac:prompt>
+    <ac:hint>Subtract (5) from both sides first.</ac:hint>
+    <ac:explanation>(11 - (5)) / (-2) = -3. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#explanation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q03">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#Addition"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</ac:rhs>
+    <ac:prompt>x + 7 = 4</ac:prompt>
+    <ac:hint>Subtract (7) from both sides first.</ac:hint>
+    <ac:explanation>(4 - (7)) / (1) = -3. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#coefficient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Skill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q07">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#TwoStep"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</ac:rhs>
+    <ac:prompt>2x + 3 = 11</ac:prompt>
+    <ac:hint>Subtract (3) from both sides first.</ac:hint>
+    <ac:explanation>(11 - (3)) / (2) = 4. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Q08">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <ac:assesses rdf:resource="https://example.org/algebracoach#TwoStep"/>
+    <ac:coefficient rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ac:coefficient>
+    <ac:constant rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2</ac:constant>
+    <ac:rhs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</ac:rhs>
+    <ac:prompt>3x - 2 = 10</ac:prompt>
+    <ac:hint>Subtract (-2) from both sides first.</ac:hint>
+    <ac:explanation>(10 - (-2)) / (3) = 4. Apply the same operation to both sides.</ac:explanation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#constant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Addition">
+    <rdf:type rdf:resource="https://example.org/algebracoach#Skill"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Additive equations</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#rhs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/algebracoach#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/algebracoach#Question">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>
